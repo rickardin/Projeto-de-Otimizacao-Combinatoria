@@ -14,15 +14,16 @@ string selecaoArquivo()
          << "2. Mochila50.txt\n"
          << "3. Mochila100.txt\n"
          << "4. Mochila200.txt\n"
-         << "5. Mochila500.txt\n"
-         << "6. Mochila1000.txt\n"
-         << "7. Mochila1250.txt\n"
-         << "8. Mochila1500.txt\n"
-         << "9. Mochila2000.txt\n"
-         << "10. Mochila2500.txt\n"
-         << "11. Mochila3000.txt\n"
-         << "12. Mochila4000.txt\n"
-         << "13. Mochila5000.txt\n"
+         << "5. Mochila300.txt\n"
+         << "6. Mochila500.txt\n"
+         << "7. Mochila1000.txt\n"
+         << "8. Mochila1250.txt\n"
+         << "9. Mochila1500.txt\n"
+         << "10. Mochila2000.txt\n"
+         << "11. Mochila2500.txt\n"
+         << "12. Mochila3000.txt\n"
+         << "13. Mochila4000.txt\n"
+         << "14. Mochila5000.txt\n"
          << ">> ";
     while (true)
     {
@@ -38,22 +39,24 @@ string selecaoArquivo()
         case 4:
             return "./Entradas/Mochila200.txt";
         case 5:
-            return "./Entradas/Mochila500.txt";
+            return "./Entradas/Mochila300.txt";
         case 6:
-            return "./Entradas/Mochila1000.txt";
+            return "./Entradas/Mochila500.txt";
         case 7:
-            return "./Entradas/Mochila1250.txt";
+            return "./Entradas/Mochila1000.txt";
         case 8:
-            return "./Entradas/Mochila1500.txt";
+            return "./Entradas/Mochila1250.txt";
         case 9:
-            return "./Entradas/Mochila2000.txt";
+            return "./Entradas/Mochila1500.txt";
         case 10:
-            return "./Entradas/Mochila2500.txt";
+            return "./Entradas/Mochila2000.txt";
         case 11:
-            return "./Entradas/Mochila3000.txt";
+            return "./Entradas/Mochila2500.txt";
         case 12:
-            return "./Entradas/Mochila4000.txt";
+            return "./Entradas/Mochila3000.txt";
         case 13:
+            return "./Entradas/Mochila4000.txt";
+        case 14:
             return "./Entradas/Mochila5000.txt";
         default:
             cout << "Opcao invalida. Por favor, selecione uma opcao valida." << endl;

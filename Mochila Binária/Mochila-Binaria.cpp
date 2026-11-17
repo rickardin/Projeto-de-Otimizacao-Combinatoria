@@ -241,6 +241,35 @@ bool Mochila::removerElementoTabu(Elemento_Tabu e)
 vector<bool> Mochila::gerarSolucaoInicial()
 {
     vector<bool> solucaoInicial(_itens.size(), false);
+    int pesoAcumulado = 0;
+
+    while (true)
+    {
+        double melhorCB = 0.0;
+        int indiceEscolhido = -1;
+
+        for (int i = 0; i < _itens.size(); i++)
+        {
+            if (!solucaoInicial[i] && pesoAcumulado + _itens[i].getPeso() <= _capacidade)
+            {
+                double cb = (double)_itens[i].getValor() / _itens[i].getPeso();
+                if (cb > melhorCB)
+                {
+                    melhorCB = cb;
+                    indiceEscolhido = i;
+                }
+            }
+        }
+
+        if (indiceEscolhido == -1)
+        {
+            break;
+        }
+
+        solucaoInicial[indiceEscolhido] = true;
+        pesoAcumulado += _itens[indiceEscolhido].getPeso();
+    }
+
     return solucaoInicial;
 }
 
