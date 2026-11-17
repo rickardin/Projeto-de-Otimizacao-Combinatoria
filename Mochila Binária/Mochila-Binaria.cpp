@@ -150,6 +150,8 @@ vector<bool> Mochila::getSolucaoAtual()
 void Mochila::setSolucaoAtual(vector<bool> s)
 {
     _solucaoAtual = s;
+    _pesoAtual = calcularPeso(_solucaoAtual);
+    _valorAtual = calcularValor(_solucaoAtual);
 }
 
 vector<bool> Mochila::getSolucaoMelhor()
