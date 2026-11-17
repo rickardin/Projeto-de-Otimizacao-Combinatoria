@@ -21,11 +21,6 @@ int Elemento_Tabu::getNumeroElemento()
     return _numeroElemento;
 }
 
-/**
- * Decrementa o número de rodadas e avalia se o elemento é maior que 0
- * se for maior que 0, o elemento ainda é tabu, caso contrário, ele deixa de ser tabu
- * e é removido da lista de elementos tabu
- */
 void Elemento_Tabu::decrementarRodadas()
 {
     _rodadasRestantes--;
@@ -183,32 +178,14 @@ void Mochila::setMelhorSolucao(vector<bool> s)
 
 void Mochila::alterarItem(int posicao, vector<bool> proximaSolucao)
 {
-    try
-    {
-        proximaSolucao[posicao] = !_solucaoAtual[posicao];
-        _solucaoAtual = proximaSolucao;
+    proximaSolucao[posicao] = !proximaSolucao[posicao];
+    _solucaoAtual = proximaSolucao;
 
-        // Atualiza o peso e valor atual da mochila
-        _pesoAtual = calcularPeso(_solucaoAtual);
-        _valorAtual = calcularValor(_solucaoAtual);
+    _pesoAtual = calcularPeso(_solucaoAtual);
+    _valorAtual = calcularValor(_solucaoAtual);
 
-        // Adiciona o item alterado à lista de elementos tabu
-        Elemento_Tabu elementoTabu(posicao, _rodadasTabu);
-
-        adicionarElementoTabu(elementoTabu);
-    }
-    catch (const out_of_range &e)
-    {
-        cerr << "\033[31mErro: Posição inválida na solução atual.\033[0m " << e.what() << endl;
-    }
-    catch (const bad_alloc &e)
-    {
-        cerr << "\033[31mErro: Falha na alocação de memória.\033[0m " << e.what() << endl;
-    }
-    catch (const exception &e)
-    {
-        cerr << "\033[31mErro: Exceção não tratada.\033[0m " << e.what() << endl;
-    }
+    Elemento_Tabu elementoTabu(posicao, _rodadasTabu);
+    adicionarElementoTabu(elementoTabu);
 }
 
 int Mochila::calcularPeso(vector<bool> solucaoAtual)
@@ -242,7 +219,7 @@ void Mochila::adicionarElementoTabu(Elemento_Tabu e)
     _elementosTabu.push_back(e);
 }
 
-void Mochila::removerElementoTabu(Elemento_Tabu e)
+bool Mochila::removerElementoTabu(Elemento_Tabu e)
 {
     if (e.getRodadasRestantes() <= 0)
     {
@@ -251,9 +228,13 @@ void Mochila::removerElementoTabu(Elemento_Tabu e)
             if (it->getNumeroElemento() == e.getNumeroElemento())
             {
                 _elementosTabu.erase(it);
-                return;
+                return true;
             }
         }
+    }
+    else
+    {
+        return false;
     }
 }
 
@@ -265,11 +246,9 @@ vector<bool> Mochila::gerarSolucaoInicial()
 
 vector<bool> Mochila::avaliarSolucoes(vector<bool> solucaoAtual)
 {
-    // Lista as opções disponíveis para a solução atual
     vector<bool> proximaSolucao = solucaoAtual;
     vector<bool> solucoesDisponiveis;
 
-    // Avalia as soluções disponíveis, considerando os elementos tabu e a capacidade da mochila
     solucoesDisponiveis.resize(_itens.size(), false);
     for (int i = 0; i < _itens.size(); i++)
     {
@@ -296,9 +275,8 @@ vector<bool> Mochila::avaliarSolucoes(vector<bool> solucaoAtual)
         proximaSolucao[i] = !proximaSolucao[i];
     }
 
-    // Avalia a melhor solução disponível com base no custo-benefício (valor/peso)
     double melhorCustoBeneficio = 0.0;
-    int melhorPosicao = 0;
+    int melhorPosicao = -1;
     for (int i = 0; i < proximaSolucao.size(); i++)
     {
         if (solucoesDisponiveis[i])
@@ -311,11 +289,20 @@ vector<bool> Mochila::avaliarSolucoes(vector<bool> solucaoAtual)
             }
         }
     }
-    alterarItem(melhorPosicao, proximaSolucao);
+    if (melhorPosicao != -1)
+    {
+        alterarItem(melhorPosicao, proximaSolucao);
+    }
 
     if (compararSolucoes(_solucaoAtual, _solucaoMelhor))
     {
         _solucaoMelhor = _solucaoAtual;
+    }
+
+    for (int i = _elementosTabu.size() - 1; i >= 0; i--)
+    {
+        _elementosTabu[i].decrementarRodadas();
+        removerElementoTabu(_elementosTabu[i]);
     }
 
     return _solucaoAtual;
@@ -330,47 +317,5 @@ bool Mochila::compararSolucoes(vector<bool> solucaoAtual, vector<bool> solucaoMe
 }
 
 //============================== Métodos ==============================//
-
-//============================== Métodos de Impressão ==============================//
-
-void Mochila::imprimirListaItens()
-{
-    cout << "\033[1;34mLista de Itens:\033[0m" << endl;
-    for (int i = 0; i < _itens.size(); i++)
-    {
-        cout << "Item " << i + 1 << ": Peso = " << _itens[i].getPeso() << ", Valor = " << _itens[i].getValor() << endl;
-    }
-}
-
-void Mochila::imprimirSolucaoAtual()
-{
-    cout << "\033[1;34mSolução Atual:\033[0m" << endl;
-    for (int i = 0; i < _solucaoAtual.size(); i++)
-    {
-        cout << "Item " << i + 1 << ": " << (_solucaoAtual[i] ? "Selecionado" : "Não Selecionado") << endl;
-    }
-}
-
-void Mochila::imprimirSolucaoMelhor()
-{
-    cout << "\033[1;34mMelhor Solução Encontrada:\033[0m" << endl;
-    for (int i = 0; i < _solucaoMelhor.size(); i++)
-    {
-        cout << "Item " << i + 1 << ": " << (_solucaoMelhor[i] ? "Selecionado" : "Não Selecionado") << endl;
-    }
-}
-
-void Mochila::imprimirElementosTabu()
-{
-    cout << "\033[1;34mElementos Tabu:\033[0m" << endl;
-    for (int i = 0; i < _elementosTabu.size(); i++)
-    {
-        cout << "Elemento Tabu " << i + 1 << ": Número do Elemento = " 
-             << _elementosTabu[i].getNumeroElemento() << ", Rodadas Restantes = " 
-             << _elementosTabu[i].getRodadasRestantes() << endl;
-    }
-}
-
-//============================== Métodos de Impressão ==============================//
 
 //============================== Métodos da classe Mochila ==============================//

@@ -1,7 +1,8 @@
 #include "Criar CSV.hpp"
 #include "Mochila-Binaria.hpp"
+#include <iostream>
 #include <fstream>
-#include <stdexcept>
+
 
 using namespace std;
 
@@ -23,32 +24,34 @@ Criar_CSV::~Criar_CSV()
 
 //============================== Métodos ==============================//
 
-void Criar_CSV::criarArquivo(string caminho)
+void Criar_CSV::criarArquivo(string c)
 {
-    ofstream arquivo(caminho);
+    ofstream arquivo(c);
 
     if (!arquivo.is_open())
     {
-        throw runtime_error("Nao foi possivel criar o arquivo: " + caminho);
+        cerr << "Nao foi possivel criar o arquivo: " + c << endl;
+        return;
     }
 
-    _caminho = caminho;
+    _caminho = c;
 }
 
-void Criar_CSV::adicionarIteracao(int iteracao, Mochila &mochila)
+void Criar_CSV::adicionarIteracao(int it, Mochila &mo)
 {
     ofstream arquivo(_caminho, ios::app);
 
     if (!arquivo.is_open())
     {
-        throw runtime_error("Nao foi possivel abrir o arquivo CSV.");
+        cerr << "Nao foi possivel abrir o arquivo CSV." << endl;
+        return;
     }
 
-    vector<bool> solucaoAtual = mochila.getSolucaoAtual();
-    int peso = mochila.getPesoAtual();
-    int valor = mochila.getValorAtual();
+    vector<bool> solucaoAtual = mo.getSolucaoAtual();
+    int peso = mo.getPesoAtual();
+    int valor = mo.getValorAtual();
 
-    arquivo << "\"" << iteracao << ".\", \"";
+    arquivo << "\"" << it << ".\", \"";
     for (int i = 0; i < solucaoAtual.size(); i++)
     {
         arquivo << solucaoAtual[i];
@@ -56,24 +59,25 @@ void Criar_CSV::adicionarIteracao(int iteracao, Mochila &mochila)
     arquivo << "\", \"P-" << peso << "\", \"V-" << valor << "\"" << endl;
 }
 
-void Criar_CSV::finalizarArquivo(int iteracoes, Mochila &mochila)
+void Criar_CSV::finalizarArquivo(int it, Mochila &mo)
 {
     ofstream arquivo(_caminho, ios::app);
 
     if (!arquivo.is_open())
     {
-        throw runtime_error("Nao foi possivel abrir o arquivo CSV.");
+        cerr << "Nao foi possivel abrir o arquivo CSV." << endl;
+        return;
     }
 
-    vector<bool> melhorSolucao = mochila.getSolucaoMelhor();
-    vector<bool> solucaoAtual = mochila.getSolucaoAtual();
-    int melhorPeso = mochila.getSolucaoMelhorPeso();
-    int melhorValor = mochila.getSolucaoMelhorValor();
-    int pesoAtual = mochila.getPesoAtual();
-    int valorAtual = mochila.getValorAtual();
+    vector<bool> melhorSolucao = mo.getSolucaoMelhor();
+    vector<bool> solucaoAtual = mo.getSolucaoAtual();
+    int melhorPeso = mo.getSolucaoMelhorPeso();
+    int melhorValor = mo.getSolucaoMelhorValor();
+    int pesoAtual = mo.getPesoAtual();
+    int valorAtual = mo.getValorAtual();
 
     arquivo << ",,,," << endl;
-    arquivo << "\"Número de iterações\", " << iteracoes << ", ,," << endl;
+    arquivo << "\"Número de iterações\", " << it << ", ,," << endl;
 
     arquivo << "\"Melhor Solução\", \"";
     for (int i = 0; i < melhorSolucao.size(); i++)

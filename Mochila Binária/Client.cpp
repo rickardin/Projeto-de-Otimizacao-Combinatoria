@@ -22,7 +22,8 @@ string selecaoArquivo()
          << "10. Mochila2500.txt\n"
          << "11. Mochila3000.txt\n"
          << "12. Mochila4000.txt\n"
-         << "13. Mochila5000.txt\n";
+         << "13. Mochila5000.txt\n"
+         << ">> ";
     while (true)
     {
         cin >> opcao;

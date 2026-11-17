@@ -19,8 +19,8 @@ public:
     // ========================= Construtor e Destrutor ========================= //
 
     // ========================= Métodos ========================= //
-    void criarArquivo(string caminho);
-    void adicionarIteracao(int iteracao, Mochila &mochila);
-    void finalizarArquivo(int iteracoes, Mochila &mochila);
+    void criarArquivo(string c);
+    void adicionarIteracao(int it, Mochila &mo);
+    void finalizarArquivo(int it, Mochila &mo);
     // ========================= Métodos ========================= //
 };

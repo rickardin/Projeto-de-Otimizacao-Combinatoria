@@ -15,7 +15,7 @@ public:
 
     int getRodadasRestantes();
     int getNumeroElemento();
-    
+
     void decrementarRodadas();
 };
 
@@ -80,26 +80,19 @@ public:
     int getSolucaoMelhorValor();
     void setMelhorSolucao(vector<bool> s);
     // ========================= Getters e Setters ========================= //
-    
+
     // ================================= Métodos ================================== //
     void alterarItem(int posicao, vector<bool> proximaSolucao);
-    
+
     int calcularPeso(vector<bool> solucaoAtual);
     int calcularValor(vector<bool> solucaoAtual);
-    
+
     void adicionarElementoTabu(Elemento_Tabu e);
-    void removerElementoTabu(Elemento_Tabu e);
+    bool removerElementoTabu(Elemento_Tabu e);
 
     vector<bool> gerarSolucaoInicial();
     vector<bool> avaliarSolucoes(vector<bool> solucaoAtual);
 
     bool compararSolucoes(vector<bool> solucaoAtual, vector<bool> solucaoMelhor);
     // ================================== Métodos ================================== //
-
-    // ========================= Métodos de Impressão ========================= //
-    void imprimirListaItens();
-    void imprimirSolucaoAtual();
-    void imprimirSolucaoMelhor();
-    void imprimirElementosTabu();
-    // ========================= Métodos de Impressão ========================= //
 };

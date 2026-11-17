@@ -45,14 +45,15 @@ vector<int> Leitor_TXT::getPesos()
 
 //============================== Métodos ==============================//
 
-void Leitor_TXT::lerArquivo(string caminho)
+void Leitor_TXT::lerArquivo(string c)
 {
-    ifstream arquivo(caminho);
+    ifstream arquivo(c);
     string linha;
 
     if (!arquivo.is_open())
     {
-        throw runtime_error("Nao foi possivel abrir o arquivo: " + caminho);
+        cerr << "Nao foi possivel abrir o arquivo: " + c << endl;
+        return;
     }
 
     _valores.clear();
@@ -60,18 +61,21 @@ void Leitor_TXT::lerArquivo(string caminho)
 
     if (!getline(arquivo, linha))
     {
-        throw runtime_error("Arquivo de entrada incompleto.");
+        cerr << "Arquivo de entrada incompleto." << endl;
+        return;
     }
 
     stringstream linhaCapacidade(linha);
     if (!(linhaCapacidade >> _capacidade) || _capacidade < 0)
     {
-        throw runtime_error("A primeira linha deve conter uma capacidade valida.");
+        cerr << "A primeira linha deve conter uma capacidade valida." << endl;
+        return;
     }
 
     if (!getline(arquivo, linha))
     {
-        throw runtime_error("A segunda linha deve conter os valores dos itens.");
+        cerr << "A segunda linha deve conter os valores dos itens." << endl;
+        return;
     }
 
     stringstream linhaValores(linha);
@@ -80,7 +84,8 @@ void Leitor_TXT::lerArquivo(string caminho)
     {
         if (valor < 0)
         {
-            throw runtime_error("Os valores dos itens nao podem ser negativos.");
+            cerr << "Os valores dos itens nao podem ser negativos." << endl;
+            return;
         }
 
         _valores.push_back(valor);
@@ -88,7 +93,8 @@ void Leitor_TXT::lerArquivo(string caminho)
 
     if (!getline(arquivo, linha))
     {
-        throw runtime_error("A terceira linha deve conter os pesos dos itens.");
+        cerr << "A terceira linha deve conter os pesos dos itens." << endl;
+        return;
     }
 
     stringstream linhaPesos(linha);
@@ -97,7 +103,8 @@ void Leitor_TXT::lerArquivo(string caminho)
     {
         if (peso < 0)
         {
-            throw runtime_error("Os pesos dos itens nao podem ser negativos.");
+            cerr << "Os pesos dos itens nao podem ser negativos." << endl;
+            return;
         }
 
         _pesos.push_back(peso);
@@ -105,7 +112,8 @@ void Leitor_TXT::lerArquivo(string caminho)
 
     if (_valores.size() != _pesos.size())
     {
-        throw runtime_error("A quantidade de valores deve ser igual a quantidade de pesos.");
+        cerr << "A quantidade de valores deve ser igual a quantidade de pesos." << endl;
+        return;
     }
 }
 
