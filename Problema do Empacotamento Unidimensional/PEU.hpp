@@ -4,16 +4,19 @@
 
 using namespace std;
 
+class Item;
+
 class Recipiente
 {
 private:
     vector<Item> _itensAlocados;
     int _capacidadeMaxima;
     int _capacidadeAtual;
+    int _id;
 
 public:
     // ============ Construtor ============ //
-    Recipiente(int cm);
+    Recipiente(int cm, int id);
     // ============ Construtor ============ //
 
     // ============ Getters e Setters ============ //
@@ -25,6 +28,9 @@ public:
 
     int getCapacidadeMaxima();
     void setCapacidadeMaxima(int capacidadeMaxima);
+
+    int getId();
+    void setId(int id);
     // ============ Getters e Setters ============ //
 
     // ============ Métodos ============ //
@@ -57,7 +63,7 @@ private:
     int _quantidadeItens;
 public:
     // ============ Construtor ============ //
-    PEU();
+    PEU(int quantidadeItens);
     // ============ Construtor ============ //
 
     // ============ Getters e Setters ============ //
@@ -75,10 +81,12 @@ public:
     // ============ Getters e Setters ============ //
 
     // ============ Métodos ============ //
+    void iniciarPEU(int cm);
     void adicionarRecipiente(Recipiente r);
     void adicionarItem(Item i);
-    bool removerItem(int i);
     bool removerRecipiente(int i);
-    void preencherRecipientes();
+    void otimizarRecipientes();
+    void ordenarRecipientesCrescente(vector<Recipiente>& recipientes, int inicio, int fim);
+    int particionar(vector<Recipiente>& recipientes, int inicio, int fim);
     // ============ Métodos ============ //
 };
