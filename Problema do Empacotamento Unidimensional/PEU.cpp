@@ -277,7 +277,6 @@ void PEU::otimizarRecipientes()
     }
 }
 
-// Mudar para quicksort, pois o insertion sort neste caso quase sempre inicia no pior dos casos
 void PEU::ordenarRecipientesCrescente(vector<Recipiente> &recipientes, int inicio, int fim)
 {
     if (inicio < fim)
